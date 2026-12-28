@@ -1,0 +1,140 @@
+============================================================
+  SCRIPT 03: TEXT PROCESSING & FILE DISCOVERY DEMO
+============================================================
+
+--- [1] grep ---
+[grep '|A|'] Students in Division A:
+101|Aarav Sharma|A|88|A
+103|Rohan Deshmukh|A|92|A+
+106|Meera Nair|A|79|B+
+109|Siddharth Rao|A|68|B
+
+[grep -in 'pat'] Case-insensitive partial name search with line numbers:
+3:102|Diya Patel|B|74|B
+
+[grep -c '|A+$'] Count of A+ grade students:
+2
+
+[grep -E '\|(9[0-9]|100)\|'] Extended regex (Marks 90-100):
+103|Rohan Deshmukh|A|92|A+
+107|Kabir Verma|C|95|A+
+
+[grep -v '^RollNo' | grep -v '|F$'] Exclude header and failing student:
+101|Aarav Sharma|A|88|A
+102|Diya Patel|B|74|B
+103|Rohan Deshmukh|A|92|A+
+104|Sneha Kulkarni|C|61|C
+105|Vikram Joshi|B|45|D
+106|Meera Nair|A|79|B+
+107|Kabir Verma|C|95|A+
+108|Ananya Iyer|B|53|C
+109|Siddharth Rao|A|68|B
+
+--- [2] sed ---
+[sed 's/|/ | /g'] Format pipe-delimited table into spaced columns:
+RollNo | Name | Division | Marks | Grade
+101 | Aarav Sharma | A | 88 | A
+102 | Diya Patel | B | 74 | B
+103 | Rohan Deshmukh | A | 92 | A+
+104 | Sneha Kulkarni | C | 61 | C
+105 | Vikram Joshi | B | 45 | D
+106 | Meera Nair | A | 79 | B+
+107 | Kabir Verma | C | 95 | A+
+108 | Ananya Iyer | B | 53 | C
+109 | Siddharth Rao | A | 68 | B
+110 | Priya Mehta | C | 38 | F
+
+[sed -n '1p;2,4p'] Print header (line 1) and records 2 to 4:
+RollNo|Name|Division|Marks|Grade
+101|Aarav Sharma|A|88|A
+102|Diya Patel|B|74|B
+103|Rohan Deshmukh|A|92|A+
+
+[sed -i] In-place edit on temp copy (promote Priya Mehta 38|F -> 49|D):
+110|Priya Mehta|C|49|D
+
+[sed -e '/^RollNo/d' -e 's/|/,/g'] Convert records (without header) to CSV:
+101,Aarav Sharma,A,88,A
+102,Diya Patel,B,74,B
+103,Rohan Deshmukh,A,92,A+
+104,Sneha Kulkarni,C,61,C
+105,Vikram Joshi,B,45,D
+
+--- [3] tac ---
+[tail -n +2 | tac] Last 5 students displayed in reverse order:
+110|Priya Mehta|C|38|F
+109|Siddharth Rao|A|68|B
+108|Ananya Iyer|B|53|C
+107|Kabir Verma|C|95|A+
+106|Meera Nair|A|79|B+
+
+[grep '|B|' | tac] Division B students reversed:
+108|Ananya Iyer|B|53|C
+105|Vikram Joshi|B|45|D
+102|Diya Patel|B|74|B
+
+--- [4] diff ---
+[diff -u] Unified comparison (students.txt -> students_updated.txt):
+--- students.txt
++++ students_updated.txt
+@@ -1,11 +1,12 @@
+ RollNo|Name|Division|Marks|Grade
+ 101|Aarav Sharma|A|88|A
+-102|Diya Patel|B|74|B
++102|Diya Patel|B|81|A
+ 103|Rohan Deshmukh|A|92|A+
+ 104|Sneha Kulkarni|C|61|C
+-105|Vikram Joshi|B|45|D
++105|Vikram Joshi|B|55|C
+ 106|Meera Nair|A|79|B+
+ 107|Kabir Verma|C|95|A+
+ 108|Ananya Iyer|B|53|C
+ 109|Siddharth Rao|A|68|B
+-110|Priya Mehta|C|38|F
++110|Priya Mehta|C|49|D
++111|Neha Patil|A|84|A
+Exit status: 1 (0=same, 1=different, 2=error)
+
+[diff -u] Comparison after in-place sed edit on temp copy:
+--- students_work.txt (after sed)
++++ students_updated.txt
+@@ -1,11 +1,12 @@
+ RollNo|Name|Division|Marks|Grade
+ 101|Aarav Sharma|A|88|A
+-102|Diya Patel|B|74|B
++102|Diya Patel|B|81|A
+ 103|Rohan Deshmukh|A|92|A+
+ 104|Sneha Kulkarni|C|61|C
+-105|Vikram Joshi|B|45|D
++105|Vikram Joshi|B|55|C
+ 106|Meera Nair|A|79|B+
+ 107|Kabir Verma|C|95|A+
+ 108|Ananya Iyer|B|53|C
+ 109|Siddharth Rao|A|68|B
+ 110|Priya Mehta|C|49|D
++111|Neha Patil|A|84|A
+Exit status: 1
+
+--- [5] find ---
+[find -maxdepth 2 -type f | sort] Files up to depth 2:
+/tmp/os_lab_assign1_textproc/backups/students_updated.txt
+/tmp/os_lab_assign1_textproc/reports/empty_audit.log
+/tmp/os_lab_assign1_textproc/students_work.txt
+
+[find -type f -size +0c | while read] Non-empty files with line count:
+  /tmp/os_lab_assign1_textproc/backups/students_updated.txt -> 12 lines
+  /tmp/os_lab_assign1_textproc/students_work.txt -> 11 lines
+
+[find -name '*.log' -empty] Empty log files:
+/tmp/os_lab_assign1_textproc/reports/empty_audit.log
+
+--- [6] File Parsing with while read + Arithmetic Comparison ---
+Total Students : 10
+Passed (>= 40) : 9
+Failed (<  40) : 1
+Average Marks  : 69
+Top Scorer     : Kabir Verma (Roll 107, Div C) with 95 marks
+
+============================================================
+  SCRIPT 03 COMPLETED SUCCESSFULLY (temp workspace cleaned)
+============================================================
