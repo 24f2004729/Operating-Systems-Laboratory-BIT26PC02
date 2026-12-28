@@ -1,0 +1,115 @@
+########## basic_commands.sh ##########
+=== 1. echo ===
+Hello, Operating Systems Lab!
+Learning Linux commands.
+
+=== 2. touch ===
+Created file1.txt, file2.txt, and empty.txt
+
+=== 3. cat ===
+Contents of file1.txt:
+Process Management
+CPU Scheduling
+Memory Management
+Deadlock Handling
+With line numbers (cat -n):
+     1	Process Management
+     2	CPU Scheduling
+     3	Memory Management
+     4	Deadlock Handling
+
+=== 4. tac ===
+Deadlock Handling
+Memory Management
+CPU Scheduling
+Process Management
+
+=== 5. ls ===
+total 0
+-rwxrwxrwx 1 prutha prutha  0 Dec 28 09:12 empty.txt
+-rwxrwxrwx 1 prutha prutha 70 Dec 28 09:12 file1.txt
+-rwxrwxrwx 1 prutha prutha  0 Dec 28 09:12 file2.txt
+
+=== 6. test ===
+demo directory exists
+demo/file1.txt is a file
+demo/empty.txt is empty
+
+=== 7. grep ===
+Lines containing 'Management':
+1:Process Management
+3:Memory Management
+Count of lines with 'Management':
+2
+Lines NOT containing 'Management':
+CPU Scheduling
+Deadlock Handling
+
+=== 8. sed ===
+Replace 'Management' with 'Control':
+Process Control
+CPU Scheduling
+Memory Control
+Deadlock Handling
+Print lines 2 to 3:
+CPU Scheduling
+Memory Management
+Delete line containing 'Deadlock':
+Process Management
+CPU Scheduling
+Memory Management
+
+=== 9. find ===
+All .txt files inside demo:
+demo/empty.txt
+demo/file1.txt
+demo/file2.txt
+Empty files inside demo:
+demo/empty.txt
+demo/file2.txt
+
+=== 10. diff ===
+Comparing sample1.txt and sample2.txt:
+--- sample1.txt	2026-12-28 09:12:30.798735900 +0000
++++ sample2.txt	2026-12-28 09:12:30.917766300 +0000
+@@ -1,5 +1,5 @@
+ Apple
+-Banana
++Blueberry
+ Cherry
+ Mango
+-Orange
++Papaya
+
+########## loops_and_arithmetic.sh ##########
+(inputs: Ojas, 20, 10)
+=== 1. read & Arithmetic ===
+Hello, Ojas!
+Sum: 30
+Difference: 10
+Product: 200
+Quotient: 2
+
+=== 2. Arithmetic Comparison ===
+20 is greater than 10
+a >= 10 and b <= 50
+
+=== 3. for Loop (Even / Odd) ===
+1 is odd
+2 is even
+3 is odd
+4 is even
+5 is odd
+
+=== 4. while Loop (Sum 1 to 5) ===
+Sum of 1 to 5 = 15
+
+=== 5. until Loop (Countdown) ===
+5 4 3 2 1 Done!
+
+=== 6. Conditional Loop (continue & break) ===
+Number: 1
+Number: 2
+Number: 4
+Number: 5
+Number: 6
